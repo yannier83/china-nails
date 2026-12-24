@@ -31,6 +31,7 @@ button,a.b{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:48px;padding:
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;pointer-events:none;position:relative}
 main button,main a{pointer-events:auto}
+#stage{position:relative}#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
 #panel{padding:0 24px max(24px,env(safe-area-inset-bottom));text-align:center;display:grid;justify-items:center;min-height:232px;align-content:end}
 #panel section{display:grid;gap:12px;justify-items:center;max-width:30em;animation:in .8s both}
 #after{gap:10px}
@@ -56,7 +57,7 @@ main{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(320px,1fr)}
 <section id="after" hidden><h1 id="t1">Gracias por este año</h1><p id="t2"></p><p id="t3" class="small"></p>
 <div class="row"><a class="b gold" id="wa" href="https://wa.me/18134394239" target="_blank" rel="noopener"></a><button id="again" class="line" type="button"></button></div></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="/navidad/three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -203,7 +204,7 @@ R.render(S,cam)}
 let last=0,run=true;const loop=t=>{if(!run)return;frame(Math.min(.05,(t-last)/1000||0));last=t;requestAnimationFrame(loop)};requestAnimationFrame(loop);
 window.__card={pause(){run=false},step(s){for(let i=0;i<s*20;i++)frame(.05)},frame};
 }
-try{scene3d()}catch(e){console.error(e);$('c').hidden=true;toggle(true)}
+try{scene3d()}catch(e){console.error(e);$('c').hidden=true;const im=new Image();im.src='/navidad/tarjeta.webp';im.alt='Tarjeta abierta con un árbol de Navidad hecho de esmaltes';$('stage').append(im)}
 }
 </script>
 </body></html>
